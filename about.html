@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - MediNova Pharmacy</title>
+  <style>
+    :root{--bg:#050816;--accent:#32d0ff;--text:#f5f7ff;--muted:#9ba4ce;--border:#1d2238;}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+    body{background:radial-gradient(circle at top,#151b3b 0,#050816 45%,#02020a 100%);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+    a{text-decoration:none;color:inherit;}
+    header{position:sticky;top:0;background:rgba(5,8,22,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.02);}
+    .nav{max-width:800px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+    .logo{display:flex;align-items:center;gap:8px;font-weight:700;}
+    .logo-icon{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#32d0ff 0,#151b3b 40%,#050816 100%);display:flex;align-items:center;justify-content:center;font-size:13px;}
+    main{flex:1;max-width:800px;margin:0 auto;padding:28px 20px 40px;}
+    h1{font-size:24px;margin-bottom:6px;}
+    .sub{font-size:13px;color:var(--muted);margin-bottom:18px;}
+    .card{background:rgba(5,8,22,0.94);border-radius:16px;border:1px solid rgba(255,255,255,0.05);padding:18px;font-size:13px;color:var(--muted);margin-bottom:16px;}
+    .card strong{color:var(--text);}
+    h2{font-size:16px;margin:18px 0 8px;}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:12px;}
+    .tile{background:rgba(5,8,22,0.94);border-radius:14px;border:1px solid rgba(255,255,255,0.05);padding:10px;color:var(--muted);}
+    .tile strong{display:block;margin-bottom:4px;color:var(--text);}
+    footer{max-width:800px;margin:0 auto;padding:12px 20px 20px;border-top:1px solid rgba(255,255,255,0.04);font-size:11px;color:var(--muted);}
+    @media(max-width:640px){.grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:480px){.grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">Rx</div><div>MediNova</div>
+    </a>
+    <a href="contact.html" style="font-size:13px;">Contact</a>
+  </div>
+</header>
+
+<main>
+  <h1>About MediNova Pharmacy</h1>
+  <p class="sub">A modern, digital‑first pharmacy built around safety, convenience and trusted care.</p>
+
+  <section class="card">
+    <p><strong>MediNova Pharmacy</strong> is an online medicine store that connects you with licensed pharmacies and qualified pharmacists in your city.</p>
+    <p style="margin-top:6px;">We focus on genuine medicines, transparent pricing and reliable delivery so that you spend less time worrying about refills.</p>
+  </section>
+
+  <h2>What we stand for</h2>
+  <section class="grid">
+    <article class="tile">
+      <strong>Verified medicines</strong>
+      All medicines are sourced from authorized distributors and inspected before dispatch.
+    </article>
+    <article class="tile">
+      <strong>Pharmacist support</strong>
+      Our team reviews your prescription and may call you if anything looks unclear.
+    </article>
+    <article class="tile">
+      <strong>Timely delivery</strong>
+      Express slots for urgent needs and planned refill reminders for chronic care.
+    </article>
+  </section>
+
+  <h2>How it works</h2>
+  <section class="card">
+    <ol style="padding-left:18px;line-height:1.6;">
+      <li>Search for your medicine or upload a valid handwritten or digital prescription.</li>
+      <li>Our pharmacist verifies the prescription and may suggest generic alternatives.</li>
+      <li>Choose your delivery slot, pay securely online or opt for cash on delivery where available.</li>
+      <li>Track your order in real time and receive support through chat, email or phone.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>Licensed pharmacy partners operate under applicable local regulations. Please keep medicines away from children.</footer>
+</body>
+</html>

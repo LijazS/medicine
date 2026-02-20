@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediNova Pharmacy - Home</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #32d0ff;
+      --accent-soft: rgba(50, 208, 255, 0.12);
+      --danger: #ff5c7a;
+      --text: #f5f7ff;
+      --muted: #9ba4ce;
+      --border: #1d2238;
+      --radius: 10px;
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.55);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+    body{background:radial-gradient(circle at top,#151b3b 0,#050816 45%,#02020a 100%);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+    a{text-decoration:none;color:inherit;}
+    header{position:sticky;top:0;z-index:50;background:rgba(5,8,22,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.02);}
+    .nav{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:0.04em;}
+    .logo-icon{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#32d0ff 0,#151b3b 40%,#050816 100%);display:flex;align-items:center;justify-content:center;font-size:18px;}
+    nav ul{display:flex;gap:18px;list-style:none;font-size:14px;color:var(--muted);}
+    nav a:hover{color:var(--accent);}
+    .btn-pill{padding:8px 16px;border-radius:999px;border:1px solid rgba(50,208,255,0.75);background:rgba(50,208,255,0.08);color:var(--text);font-size:13px;}
+    .btn-pill:hover{background:rgba(50,208,255,0.18);}
+    main{flex:1;max-width:1120px;margin:0 auto;padding:28px 20px 40px;}
+    .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:center;margin-bottom:40px;}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(50,208,255,0.08);border-radius:999px;padding:6px 12px;margin-bottom:16px;font-size:12px;color:var(--accent);}
+    .badge span{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+    h1{font-size:34px;line-height:1.2;margin-bottom:14px;}
+    .hero p{color:var(--muted);font-size:14px;max-width:420px;margin-bottom:18px;}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+    .btn-primary{background:linear-gradient(135deg,#32d0ff,#3df5c6);border:none;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;color:#021018;cursor:pointer;}
+    .btn-primary:hover{filter:brightness(1.08);}
+    .btn-secondary{padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:rgba(11,16,32,0.9);color:var(--text);font-size:14px;cursor:pointer;}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--muted);}
+    .hero-meta strong{color:var(--accent);}
+    .hero-card{background:radial-gradient(circle at top,#1f284b 0,#050816 55%);border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,0.05);box-shadow:var(--shadow-soft);}
+    .rx-tag{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:rgba(11,16,32,0.95);border:1px solid rgba(255,255,255,0.05);font-size:11px;color:var(--muted);margin-bottom:12px;}
+    .dose{font-size:24px;font-weight:600;margin-bottom:8px;}
+    .hero-card p{font-size:12px;color:var(--muted);margin-bottom:12px;}
+    .stock{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:14px;}
+    .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .chip{padding:4px 10px;border-radius:999px;font-size:11px;border:1px solid rgba(255,255,255,0.06);background:rgba(5,8,22,0.9);}
+    .stars{color:#ffd76b;font-size:12px;margin-bottom:12px;}
+    .price{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;}
+    .price-main{font-size:20px;font-weight:600;}
+    .price-old{font-size:12px;color:var(--muted);text-decoration:line-through;}
+    .savings{font-size:11px;color:#59f3b6;}
+    .hero-card .btn-primary{width:100%;text-align:center;margin-top:4px;}
+    .sections{display:grid;grid-template-columns:2fr 1.4fr;gap:26px;margin-bottom:32px;}
+    .panel{background:rgba(5,8,22,0.9);border-radius:16px;border:1px solid rgba(255,255,255,0.05);padding:18px;}
+    .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+    .panel-title{font-size:14px;font-weight:600;}
+    .panel-sub{font-size:12px;color:var(--muted);}
+    .tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+    .tag{font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(50,208,255,0.06);color:var(--accent);}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+    .pill-card{background:rgba(7,11,26,0.95);border-radius:12px;padding:10px;border:1px solid var(--border);font-size:11px;color:var(--muted);}
+    .pill-name{font-size:12px;color:var(--text);margin-bottom:4px;}
+    .pill-chip{display:inline-flex;align-items:center;gap:6px;font-size:10px;margin-top:6px;color:var(--accent);}
+    .pill-chip span{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+    .category-list{display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--muted);}
+    .category-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:rgba(7,11,26,0.95);}
+    .category-item strong{color:var(--text);font-size:13px;}
+    .pill{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,#32d0ff,#59f3b6);}
+    .footer{max-width:1120px;margin:0 auto;padding:14px 20px 22px;border-top:1px solid rgba(255,255,255,0.04);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .footer a{color:var(--muted);margin-right:10px;font-size:11px;}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .sections{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .nav{gap:10px;}
+      nav ul{display:none;}
+    }
+    @media (max-width:600px){
+      h1{font-size:26px;}
+      .grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">Rx</div>
+      <div>MediNova Pharmacy</div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="products.html">Medicines</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <a href="login.html" class="btn-pill">Login</a>
+      <a href="cart.html" class="btn-pill">Cart (0)</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="badge"><span></span> 24×7 online medicine store</div>
+      <h1>Your night‑shift friendly digital pharmacy.</h1>
+      <p>Order prescription and OTC medicines in minutes, with smart reminders and same‑day delivery in major cities.</p>
+      <div class="hero-actions">
+        <a href="products.html"><button class="btn-primary">Shop medicines</button></a>
+        <a href="categories.html"><button class="btn-secondary">Browse by symptom</button></a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>25k+</strong> active customers</div>
+        <div><strong>2‑hour</strong> fast delivery slots</div>
+        <div><strong>Licensed</strong> pharmacists on call</div>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="rx-tag">Featured prescription • <span style="color:#59f3b6;">Trending this week</span></div>
+      <div class="dose">AmoxiNova 500 mg Capsules</div>
+      <p>Broad‑spectrum antibiotic for bacterial infections. Dispensed only with a valid prescription.</p>
+      <div class="stock">
+        <div>Pack of 10 capsules</div>
+        <div style="color:#59f3b6;">In stock • 47 left</div>
+      </div>
+      <div class="chip-row">
+        <div class="chip">Rx required</div>
+        <div class="chip">Free tele‑consult</div>
+        <div class="chip">Fast shipping</div>
+      </div>
+      <div class="stars">★★★★★ 4.8 (1,204 reviews)</div>
+      <div class="price">
+        <div class="price-main">₹189</div>
+        <div class="price-old">₹230</div>
+        <div class="savings">You save 18%</div>
+      </div>
+      <button class="btn-primary">Add to cart</button>
+    </aside>
+  </section>
+
+  <section class="sections">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Popular this month</div>
+          <div class="panel-sub">Hand‑picked essentials across wellness and chronic care.</div>
+        </div>
+        <a href="products.html" style="font-size:11px;color:var(--accent);">See all</a>
+      </div>
+      <div class="tags-row">
+        <span class="tag">Pain relief</span>
+        <span class="tag">Diabetes care</span>
+        <span class="tag">Cold & flu</span>
+        <span class="tag">Vitamins</span>
+      </div>
+      <div class="grid">
+        <div class="pill-card">
+          <div class="pill-name">Paracetamol 650 mg</div>
+          <div>Fast‑acting relief for fever and mild pain.</div>
+          <div class="pill-chip"><span></span> From ₹29</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-name">Vitamin D3 Softgels</div>
+          <div>For bone health and immunity support.</div>
+          <div class="pill-chip"><span></span> From ₹199</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-name">Cough Relief Syrup</div>
+          <div>Non‑drowsy formula for dry & wet cough.</div>
+          <div class="pill-chip"><span></span> From ₹120</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-name">BP Monitor</div>
+          <div>Track blood pressure with 2‑year warranty.</div>
+          <div class="pill-chip"><span></span> From ₹1,299</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-name">GlucoCheck Strips</div>
+          <div>Compatible with most glucometers.</div>
+          <div class="pill-chip"><span></span> From ₹499</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-name">Allergy Relief Tabs</div>
+          <div>Once‑a‑day anti‑histamine formula.</div>
+          <div class="pill-chip"><span></span> From ₹89</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Shop by category</div>
+        <a href="categories.html" style="font-size:11px;color:var(--accent);">View all</a>
+      </div>
+      <div class="category-list">
+        <div class="category-item">
+          <div><span class="pill"></span> <strong>Chronic care</strong><div style="font-size:11px;color:var(--muted);">Diabetes, BP, thyroid, cardiac</div></div>
+          <div>142 items</div>
+        </div>
+        <div class="category-item">
+          <div><span class="pill"></span> <strong>Cold & flu</strong><div style="font-size:11px;color:var(--muted);">Cough, fever, congestion</div></div>
+          <div>63 items</div>
+        </div>
+        <div class="category-item">
+          <div><span class="pill"></span> <strong>Supplements</strong><div style="font-size:11px;color:var(--muted);">Vitamins, minerals, protein</div></div>
+          <div>88 items</div>
+        </div>
+        <div class="category-item">
+          <div><span class="pill"></span> <strong>Personal care</strong><div style="font-size:11px;color:var(--muted);">Skin, hair, hygiene</div></div>
+          <div>71 items</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>© 2026 MediNova Pharmacy. All rights reserved.</div>
+  <div>
+    <a href="about.html">About</a>
+    <a href="contact.html">Support</a>
+    <a href="login.html">My account</a>
+  </div>
+</footer>
+</body>
+</html>

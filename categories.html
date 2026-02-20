@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediNova - Categories</title>
+  <style>
+    :root{--bg:#050816;--accent:#32d0ff;--text:#f5f7ff;--muted:#9ba4ce;--border:#1d2238;}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+    body{background:radial-gradient(circle at top,#151b3b 0,#050816 45%,#02020a 100%);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+    a{text-decoration:none;color:inherit;}
+    header{position:sticky;top:0;background:rgba(5,8,22,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.02);}
+    .nav{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+    .logo{display:flex;align-items:center;gap:8px;font-weight:700;}
+    .logo-icon{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#32d0ff 0,#151b3b 40%,#050816 100%);display:flex;align-items:center;justify-content:center;font-size:14px;}
+    main{flex:1;max-width:960px;margin:0 auto;padding:24px 20px 40px;}
+    h1{font-size:24px;margin-bottom:4px;}
+    .sub{font-size:13px;color:var(--muted);margin-bottom:16px;}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+    .card{background:rgba(5,8,22,0.92);border-radius:14px;border:1px solid rgba(255,255,255,0.06);padding:14px;font-size:12px;}
+    .pill{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,#32d0ff,#59f3b6);display:inline-block;margin-right:6px;}
+    .card h2{font-size:14px;margin-bottom:6px;}
+    .card p{color:var(--muted);margin-bottom:8px;}
+    .meta{font-size:11px;color:var(--muted);}
+    footer{max-width:960px;margin:0 auto;padding:12px 20px 20px;border-top:1px solid rgba(255,255,255,0.04);font-size:11px;color:var(--muted);}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:540px){.grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">Rx</div><div>MediNova</div>
+    </a>
+    <a href="products.html" style="font-size:13px;">View medicines</a>
+  </div>
+</header>
+
+<main>
+  <h1>Browse by category</h1>
+  <p class="sub">Quickly find medicines and products based on your ongoing needs.</p>
+
+  <section class="grid">
+    <article class="card">
+      <h2><span class="pill"></span> Chronic care</h2>
+      <p>Diabetes, blood pressure, thyroid and cardiac medicines for long‑term management.</p>
+      <div class="meta">Examples: Metformin, Amlodipine, Thyroxine.</div>
+    </article>
+
+    <article class="card">
+      <h2><span class="pill"></span> Cold & flu</h2>
+      <p>Relief from fever, cough, sore throat, body ache and nasal congestion.</p>
+      <div class="meta">Examples: Paracetamol, Cough syrups, Decongestants.</div>
+    </article>
+
+    <article class="card">
+      <h2><span class="pill"></span> Pain relief</h2>
+      <p>Tablets, gels and sprays to manage headaches, joint pain and muscle cramps.</p>
+      <div class="meta">Use only for the duration recommended by your doctor.</div>
+    </article>
+
+    <article class="card">
+      <h2><span class="pill"></span> Supplements</h2>
+      <p>Vitamins, minerals and nutritional support for everyday wellness.</p>
+      <div class="meta">Examples: Vitamin D3, B‑complex, multivitamins.</div>
+    </article>
+
+    <article class="card">
+      <h2><span class="pill"></span> Personal care</h2>
+      <p>Skin, hair, hygiene, baby care and intimate care essentials.</p>
+      <div class="meta">Examples: Face wash, shampoo, sanitizers.</div>
+    </article>
+
+    <article class="card">
+      <h2><span class="pill"></span> Devices & kits</h2>
+      <p>Blood pressure monitors, glucometers, thermometers and nebulizers.</p>
+      <div class="meta">Includes warranty as per manufacturer policy.</div>
+    </article>
+  </section>
+</main>
+
+<footer>Need help choosing a category? Reach out via the Contact page and our pharmacist will guide you.</footer>
+</body>
+</html>

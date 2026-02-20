@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediNova - Login</title>
+  <style>
+    :root{--bg:#050816;--accent:#32d0ff;--text:#f5f7ff;--muted:#9ba4ce;--border:#1d2238;}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+    body{background:radial-gradient(circle at top,#151b3b 0,#050816 45%,#02020a 100%);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+    a{text-decoration:none;color:inherit;}
+    .card{width:100%;max-width:380px;background:rgba(5,8,22,0.95);border-radius:18px;border:1px solid rgba(255,255,255,0.06);padding:20px 20px 18px;}
+    .logo{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px;}
+    .logo-icon{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#32d0ff 0,#151b3b 40%,#050816 100%);display:flex;align-items:center;justify-content:center;font-size:13px;}
+    h1{font-size:20px;margin-bottom:4px;}
+    .sub{font-size:12px;color:var(--muted);margin-bottom:12px;}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;}
+    input{width:100%;border-radius:10px;border:1px solid var(--border);background:rgba(5,8,22,0.96);padding:8px 10px;font-size:13px;color:var(--text);outline:none;margin-bottom:8px;}
+    .row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:10px;}
+    .btn{background:linear-gradient(135deg,#32d0ff,#3df5c6);border:none;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#021018;cursor:pointer;width:100%;margin-bottom:10px;}
+    .link{font-size:11px;color:var(--accent);}
+    .foot{font-size:11px;color:var(--muted);text-align:center;margin-top:4px;}
+  </style>
+</head>
+<body>
+<div class="card">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">Rx</div><div>MediNova</div>
+  </a>
+  <h1>Welcome back</h1>
+  <p class="sub">Log in to track orders, manage prescriptions and view your refill history.</p>
+
+  <form>
+    <label for="email">Email or phone</label>
+    <input id="email" type="text" placeholder="you@example.com">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="••••••••">
+
+    <div class="row">
+      <div><input type="checkbox" id="remember" style="margin-right:4px;"><label for="remember" style="display:inline;font-size:11px;">Keep me signed in</label></div>
+      <a href="#" class="link">Forgot password?</a>
+    </div>
+
+    <button class="btn" type="submit">Log in</button>
+  </form>
+
+  <div class="foot">
+    New to MediNova? <a href="signup.html" class="link">Create an account</a>
+  </div>
+</div>
+</body>
+</html>
